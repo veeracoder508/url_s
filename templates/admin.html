@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - URL List</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .short-url { font-family: monospace; color: blue; }
+    </style>
+</head>
+<body>
+    <h1>All Shortened URLs</h1>
+    <a href="/">← Back to Shortener</a>
+
+    <form action="admin/command" method="POST">
+        <label>Command:</label>
+        <textarea id="command" name="command" rows="4" cols="50" placeholder="Enter your comments here..." required></textarea>
+        <button type="submit">run</button>
+    </form>
+    
+    <table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Original URL</th>
+            <th>Short Link</th>
+            <th>Actions</th> </tr>
+    </thead>
+    <tbody>
+        {% for entry in urls %}
+        <tr>
+            <td>{{ entry.id }}</td>
+            <td>{{ entry.url }}</td>
+            <td><a class="short-url" href="/s/{{ entry.s_url }}" target="_blank">/s/{{ entry.s_url }}</a></td>
+            <td>
+                <form action="{{ url_for('delete_url', url_id=entry.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Are you sure you want to delete this URL?')" style="color: red; cursor: pointer;">
+                        Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>
